@@ -10,7 +10,7 @@ import {orderFood,releaseORDrinks} from './meal-breaks.js';
 
 export const BANQUET_SEED='ENT-BANQUET-2027';
 export const BANQUET_BEATS=[
- {id:'opening',title:'今天應該還好吧？',minutes:4,clock:440,phase:'morning',dest:'f7',spot:'rest-chair',cue:'介紹操作，點1/27行事曆，再到討論室報脾氣paper。',joke:'主治：今天值完，再告訴我這篇有沒有道理。'},
+ {id:'opening',title:'今天應該還好吧？',minutes:4,clock:440,phase:'morning',dest:'f7',spot:'rest-chair',cue:'1/27，先確認今日行程，再到討論室參加晨會。',joke:'主治：今天值完，再告訴我這篇有沒有道理。'},
  {id:'rounds',title:'名單上的三床',minutes:3,clock:465,phase:'morning',dest:'f7',spot:'computer',cue:'印名單：出院、combine術後、SMP術後；查第二床後診間來電。',joke:'電話掛掉，工作也不會消失。',complete:['rounds']},
  {id:'nasal',title:'查完房，再清鼻子',minutes:1,clock:515,phase:'morning-work',dest:'f7',spot:'exam',cue:'帶SMP病人到7F檢查室，清完再到2G。',joke:'病人跟在後面，先別搭電梯。',complete:['nasal-cleaning']},
  {id:'ng',title:'單子放桌上了喔',minutes:2,clock:535,phase:'outpatientNG',dest:'g2',spot:'desk',cue:'叫對病人、確認NG型號，完成更換。',joke:'轉過頭，小禾已經回隔壁診間了。',complete:['outpatientNG']},
@@ -41,7 +41,7 @@ export function createBanquetState({index=0,name='小值',character='male',previ
  if(!Number.isInteger(index)||!BANQUET_BEATS[index])throw Error('找不到忘年會段落');
  const s=createState();Object.assign(s,{started:true,name,character,run:createBanquetRun(),energy:95,hunger:85,temper:12});
  s.banquet={index,elapsed:0,beatElapsed:0,preview,entered:false,skipped:[],history:[],clinicOffered:false,mealOffered:false};
- s.opening=createMorningOpening(BANQUET_SEED,{today:'2027-01-27',conference:true,paperId:'temper'});s.opening.type='paper';s.opening.shortReport=true;
+ s.opening=createMorningOpening(BANQUET_SEED,{today:'2027-01-27',conference:true,paperId:'temper'});s.opening.type='paper';s.opening.shortReport=true;s.opening.hidePaperUntilReport=true;
  s.morning=createMorning(BANQUET_SEED,{nasal:true});s.morning.list=['discharge','combine','smp'].map(kind=>{const p=ROUND_PATIENTS.find(p=>p.kind===kind);return{...p,id:bedId(p.room,p.bed)};});
  // Section previews restore their prerequisites without claiming previous work was played.
  s.completed=[...new Set(BANQUET_BEATS.slice(0,index).flatMap(b=>b.complete||[]))];

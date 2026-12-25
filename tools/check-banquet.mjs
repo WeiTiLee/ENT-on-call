@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {calendarHTML,paperHeading} from '../dist/game/morning-opening-ui.js';
 import {BANQUET_BEATS,createBanquetState,banquetAllowedCalls,banquetReady,advanceBanquet,banquetBeat,banquetMinutes} from '../dist/game/banquet.js';
 import {createRun} from '../dist/game/event-deck.js';
 import {releaseDueCalls,dispatchState,tickShiftClock} from '../dist/game/call-scheduler.js';
@@ -26,3 +27,5 @@ const skip=createBanquetState({index:14});assert(!advanceBanquet(skip));assert(a
 const solo=createRun({mode:'random',seed:'SOLO-PRESERVED'});assert.equal(solo.mode,'random');assert.equal(solo.banquet,undefined);assert.deepEqual(solo,createRun({mode:'random',seed:'SOLO-PRESERVED'}));
 const late=createBanquetState({index:9});late.accepted=true;late.banquet.beatElapsed=9;assert(banquetAllowedCalls(late).includes('lunchOrder'));assert(!banquetAllowedCalls(late).includes('fish'));
 console.log('Banquet passed: 17 staged entries, 38-minute budget, fixed cases and date, chronological call gates, short paper, completion-driven progression, paused timing, isolated OR work, preview prerequisites, explicit skips and unchanged solo seed behavior.');
+
+const surprise=createBanquetState().opening;for(const stage of ['calendar','waiting','report']){surprise.stage=stage;assert(!calendarHTML(surprise,{year:2027,month:0,selected:'2027-01-27'}).includes('脾氣越來越差'));assert(!paperHeading(surprise).includes('脾氣越來越差'));}surprise.stage='slides';assert(paperHeading(surprise).includes('脾氣越來越差'));
