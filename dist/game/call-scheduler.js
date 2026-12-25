@@ -1,3 +1,4 @@
+import {isBanquet,banquetAllowedCalls,banquetPosition,tickBanquet} from './banquet.js';
 import {dayClockRate,spendShiftTime} from './day-pacing.js';
 import {openingClockRate} from './morning-opening.js';
 import {EVENTS} from './event-pool.js';
@@ -24,7 +25,7 @@ export function selectWork(s,index){
   s.food.focus=null;s.food.drinkSeeking=false;return true;
 }
 export function pendingWork(s){
-  saveWork(s);return s.run.phases.flatMap((p,index)=>p.case&&!s.completed.includes(p.id)&&dispatchState(s).work[p.id]?.accepted?[{...p,index,work:dispatchState(s).work[p.id]}]:[]);
+  saveWork(s);return s.run.phases.flatMap((p,index)=>p.case&&!s.completed.includes(p.id)&&!s.banquet?.omitted?.includes(p.id)&&dispatchState(s).work[p.id]?.accepted?[{...p,index,work:dispatchState(s).work[p.id]}]:[]);
 }
 export const callTimeRunning=s=>s.started&&!s.ending&&!['welcome','pause','help','vital-rules','studio','end'].includes(s.mode);
 export function tickCallTimers(timers,s,dt){
@@ -32,17 +33,19 @@ export function tickCallTimers(timers,s,dt){
 }
 export function releaseDueCalls(s){
   if(!parallelCalls(s)||!callTimeRunning(s))return[];
-  const d=dispatchState(s),due=[];
-  s.run.phases.forEach((p,index)=>{if(p.kind!=='case'||p.clock>s.clock||d.released.includes(p.id)||p.afterCase&&!s.completed.includes(p.afterCase)||!callAllowed(s,p))return;d.released.push(p.id);if(!s.completed.includes(p.id))due.push({...p,index});});
+  const d=dispatchState(s),due=[],allowed=banquetAllowedCalls(s);
+  s.run.phases.forEach((p,index)=>{if(p.kind!=='case'||(allowed?!allowed.includes(p.id):p.clock>s.clock)||s.banquet?.omitted?.includes(p.id)||d.released.includes(p.id)||p.afterCase&&!s.completed.includes(p.afterCase)||!callAllowed(s,p))return;d.released.push(p.id);if(!s.completed.includes(p.id))due.push({...p,index});});
   return due;
 }
 export function tickShiftClock(s,dt){
   if(!parallelCalls(s)||!s.started||s.ending||!Number.isFinite(dt)||dt<=0||['welcome','pause','help','vital-rules','studio','supply','travel','rage','end'].includes(s.mode))return false;
+  if(isBanquet(s)){tickBanquet(s,dt);return true;}
   // Reading or doing a procedure still takes time; pause and authoring tools stop the clock.
   const rate=openingClockRate(s)??dayClockRate(s)??(s.care.posture==='lie'?(s.care.nightRest?6:2):s.run.phases[s.phase]?.kind==='morning-work'?2:1.2);
   spendShiftTime(s,dt*rate);return true;
 }
 export function idlePhase(s){
+  if(isBanquet(s))return banquetPosition(s);
   const phases=s.run.phases,d=dispatchState(s);
   let index=phases.findIndex(p=>p.id==='between-calls');
   if(index<0){index=phases.length;phases.push({id:'between-calls',kind:'wait',clock:450,title:'接續待辦，也照顧自己',description:'電話會照時間打進來。可從待辦切換工作，或趁空檔坐下休息。',dest:'g2',spot:'desk',destination:'2G 初診間 · 電腦'});}

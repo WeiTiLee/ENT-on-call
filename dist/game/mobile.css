@@ -47,3 +47,8 @@
 }
 
 .calendar-cell .calendar-party{grid-column:1/-1;color:#7e552a;font-weight:700;white-space:normal;overflow:visible}
+
+/* Live-event pacing stays visible while the original solo interface remains unchanged. */
+.banquet-bar{position:absolute;left:12px;right:12px;bottom:12px;z-index:4;background:#142a36ed;color:#f6e6c4;border:1px solid #c7a97888;border-radius:7px;padding:9px 12px;font-size:14px;line-height:1.5;pointer-events:none}
+.banquet-host{background:#dce4dc;border:1px solid #92aaa3;border-radius:9px;padding:18px;margin:18px 0;color:#294b50}.banquet-host h3{font-size:20px;margin:0 0 10px}.banquet-host>p{font-size:14px;line-height:1.7}.banquet-segments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}.banquet-segments button{text-align:left;background:#f1eee4;border:1px solid #abbab0;border-radius:6px;padding:12px;min-width:0}.banquet-segments b,.banquet-segments span{display:block;font-size:14px;line-height:1.5}.banquet-segments span{color:#667f7b;font-size:12px;margin-top:5px}.banquet-mode .modal-card:not(.welcome-card) .dialogue,.banquet-mode .modal-card:not(.welcome-card) .modal-copy,.banquet-mode .choice-button{font-size:16px;line-height:1.7}
+@media(max-height:500px){.banquet-bar{font-size:11px;padding:5px 8px;bottom:3px}.banquet-mode .modal-card:not(.welcome-card) .dialogue,.banquet-mode .modal-card:not(.welcome-card) .modal-copy,.banquet-mode .choice-button{font-size:13px}.banquet-host{padding:12px}.banquet-segments b{font-size:12px}.banquet-segments button{padding:8px}}

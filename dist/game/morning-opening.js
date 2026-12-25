@@ -83,7 +83,7 @@ export function tickConference(o,clock,{present=false}={}){
 }
 export function openingClockRate(s){if(!s.opening)return null;if(s.clock<CONFERENCE_START)return .1;return !['done','missed'].includes(s.opening.stage)&&s.clock<CONFERENCE_END?.2:null;}
 export function beginConference(o,clock){if(!o?.checked||!o.conference||o.stage!=='report'||clock<CONFERENCE_START||!['on-time','late'].includes(o.attendance))return false;o.stage='slides';return true;}
-export function nextConferenceSlide(o){if(o?.stage!=='slides')return false;if(o.slide<conferencePaper(o).slides.length-1)o.slide++;else o.stage='questions';return true;}
-export const conferenceQuestions=o=>conferencePaper(o).questions;
+export function nextConferenceSlide(o){if(o?.stage!=='slides')return false;if(o.shortReport)o.stage='questions';else if(o.slide<conferencePaper(o).slides.length-1)o.slide++;else o.stage='questions';return true;}
+export const conferenceQuestions=o=>o.shortReport?conferencePaper(o).questions.slice(0,1):conferencePaper(o).questions;
 export function answerConference(o,index){if(o?.stage!=='questions')return false;const q=conferenceQuestions(o)[o.question];if(!q?.options[index]?.correct){o.mistakes++;return false;}o.question++;if(o.question===conferenceQuestions(o).length){o.stage='done';o.focused=false;}return true;}
 export function conferenceCall(o,reason){return{id:'conference-'+reason,kind:'conference',reason,title:reason==='missed'?'主治來電：晨會你去哪了？':'主治來電：晨會遲到了！',source:o.attending+'主治 · '+conferenceType(o).label,urgent:false,penalty:reason==='missed'?12:8};}

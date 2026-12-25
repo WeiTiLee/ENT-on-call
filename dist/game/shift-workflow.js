@@ -9,6 +9,7 @@ export function beginPostoperative(s,text){
 }
 export function postoperativeAction(t,action){if(!t||t.done)return false;if(action==='order')t.order=true;else if(action==='specimen'&&t.needsSpecimen)t.specimen=true;else return false;t.done=t.order&&t.specimen;return true;}
 export function continueOR(s,id){
+ if(s.run?.mode==='banquet')return null;
  if(!s.run||s.run.studio&&!s.run.concurrentPreview||s.explore||![...LOCAL_OR_IDS,'orSenior'].includes(id)||s.clock>=1050)return null;
  const locals=s.run.phases.filter(p=>LOCAL_OR_IDS.includes(p.case)),next=locals.find(p=>!s.completed.includes(p.id));
  if(next){next.clock=Math.min(next.clock,s.clock);return next;}

@@ -8,7 +8,7 @@ export const ENDING_STORIES=[
 ];
 export const BADGE_EPILOGUES={cold:'你離開了醫院，便當還在值班。',pillow:'枕頭：「方便再自我介紹一次嗎？」',elevator:'電梯：「明天還是老時間？」',flammable:'本班電話已通過耐高溫測試。',calm:'你沒爆炸，這件事本身就值得寫一篇paper。',maintenance:'今天救回來的不只病人，還有印表機與冷氣。'};
 export function endingForScore(total){const n=Number.isFinite(total)?Math.max(0,Math.min(100,total)):0;return ENDING_STORIES.find(s=>n>=s.minimum);}
-export function endingDue(s){return s.started&&!s.ending&&!s.explore&&!!s.run&&(!s.run.studio||s.run.concurrentPreview)&&s.clock>=1890&&!['welcome','pause','help','studio','vital-rules','end'].includes(s.mode);}
+export function endingDue(s){return s.started&&!s.ending&&!s.explore&&!!s.run&&(!s.run.studio||s.run.concurrentPreview)&&s.clock>=1890&&(s.run.mode!=='banquet'||s.banquet?.index===16)&&!['welcome','pause','help','studio','vital-rules','end'].includes(s.mode);}
 export function createEnding(s,points,max){
  const result=shiftScore(s,points,max),story=endingForScore(result.total),badge=endingBadge(s),completed=[...new Set(s.completed)];
  const memories=[];
