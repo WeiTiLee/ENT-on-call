@@ -900,7 +900,7 @@ function enterBanquetBeat({card=true}={}){
  buildMarkers();dispatchCalls();renderHUD();
  const run=()=>{closeModal();if(b.id==='opening'){seatAtNursingStation();return;}if(b.id==='food')return;const call=calls.find(c=>c.id===b.phase);if(call)answerCall(call.id);};
  if(card&&!['nasal','oral','order','extend'].includes(b.id)){
-  modal(`${topLine('忘年會專用版',false)}<span class="modal-tag">${S.banquet.index+1} / ${BANQUET_BEATS.length} · ${b.clock>=1440?'1/28':'1/27'} · ${fmt(b.clock)}</span><h2 id="modalTitle">${esc(b.title)}</h2><p class="dialogue">${esc(b.cue)}</p>${b.id==='opening'?'<p class="modal-copy">一台電腦，全場接力完成這一班。移動後按 E 互動，電話響時按 C；右上可直接前往目前工作位置。可隨時暫停。</p>':''}<button id="banquetContinue" class="primary-button">${b.id==='opening'?'今天，換我們值ENT':'接續這一段'}</button>`,{kind:'banquet-card',dismissible:false});
+  modal(`${topLine('忘年會專用版',false)}<span class="modal-tag">${b.clock>=1440?'1/28':'1/27'} · ${fmt(b.clock)}</span><h2 id="modalTitle">${esc(b.title)}</h2><p class="dialogue">${esc(b.cue)}</p>${b.id==='opening'?'<p class="modal-copy">WASD／方向鍵移動，E 互動，C 接電話。右上「前往工作位置」可直接移動，按「暫停」可暫停遊戲。</p>':''}<button id="banquetContinue" class="primary-button">${b.id==='opening'?'今天，換我們值ENT':'接續這一段'}</button>`,{kind:'banquet-card',dismissible:false});
   $('banquetContinue').onclick=run;
  }else run();
 }
@@ -919,7 +919,7 @@ function renderBanquetHUD(){
  const active=isBanquet(S)&&S.started;document.body.classList.toggle('banquet-mode',active);
  let bar=$('banquetBar');if(!bar){bar=document.createElement('div');bar.id='banquetBar';bar.className='banquet-bar';document.querySelector('.world-panel').append(bar);}
  bar.hidden=!active;if(!active){if($('banquetMove'))$('banquetMove').hidden=true;if($('studioRetry'))$('studioRetry').onclick=()=>{if(S.run?.testId)launchStudioEvent(S.run.testId);};return;}const b=banquetBeat(S);
- bar.textContent=(S.clock>=1440?'1/28':'1/27')+' · 忘年會 · '+(S.banquet.index+1)+' / '+BANQUET_BEATS.length+'　'+b.title;
+ bar.textContent=(S.clock>=1440?'1/28':'1/27')+' · 忘年會　'+b.title;
  let go=$('banquetMove');if(!go){go=document.createElement('button');go.id='banquetMove';go.className='subtle-button';go.textContent='前往工作位置';go.onclick=()=>{if(isBanquet(S)&&S.mode==='walk')studioTeleportNext();};document.querySelector('.top-actions').prepend(go);}go.hidden=!active;go.disabled=S.mode!=='walk'||S.ending;
  if(b.id==='food'&&S.mode==='walk'){$('missionTitle').textContent='領飲料，再拿晚餐';$('missionDescription').textContent='到刀房右側餐廳領飲料，再到7F護理站領便當。';$('missionDestination').textContent=getTarget().dest==='f5'?'5F 刀房餐廳':'7F 護理站';}
  if(studio&&$('studioRetry')){$('studioRetry').disabled=false;if(!S.run.testId)$('studioRetry').onclick=()=>launchBanquet(S.banquet.index,{preview:true});}
