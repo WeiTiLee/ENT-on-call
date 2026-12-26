@@ -6,11 +6,11 @@ export const MORNING_CASES={
   'nasal-cleaning':{title:'鼻術後病人清鼻子',category:'routine',dest:'f7',brief:'整份名單查房完成後，到床邊接病人，帶到 7F 檢查室清鼻子。'}
 };
 export const ROUND_PATIENTS=[
-  {kind:'smp',room:'7F01',bed:2,name:'林先生',note:'SMP 術後：整份名單查完，再帶至 7F 檢查室清鼻子。',nasal:true},
-  {kind:'survey',room:'7F07',bed:1,name:'陳小姐',note:'Tumor survey：今天安排 HNCT、腹部超音波、胃鏡。'},
-  {kind:'discharge',room:'7F19',bed:1,name:'黃先生',note:'今日出院：確認回診時間、出院帶藥與出院病摘。',followup:'下週三上午09:00 · 蔡主治門診',medications:'核對出院藥單、用法與天數，交代病人帶回。'},
-  {kind:'combine',room:'7F09',bed:2,name:'李先生',note:'頭頸癌 combine 術後：主要顧傷口，線還沒拆、VB 還沒拔，再住幾天觀察。'},
-  {kind:'epiglottitis',room:'7F17',bed:1,name:'周小姐',note:'Acute epiglottitis：住院持續抗生素治療，明天抽血、再照一次 fiber。'}
+  {kind:'smp',room:'7F01',bed:2,name:'林先生',note:'SMP 術後：查完房，到 7F 檢查室清鼻子。',nasal:true},
+  {kind:'survey',room:'7F07',bed:1,name:'陳小姐',note:'Tumor survey：今天排 HNCT、腹超、胃鏡。'},
+  {kind:'discharge',room:'7F19',bed:1,name:'黃先生',note:'今日出院：確認回診時間、出院帶藥。',followup:'下週三 09:00 · 蔡主治門診',medications:'核對藥單、用法與天數。'},
+  {kind:'combine',room:'7F09',bed:2,name:'李先生',note:'Combine 術後：顧傷口，未拆線、未拔 VB，續住觀察。'},
+  {kind:'epiglottitis',room:'7F17',bed:1,name:'周小姐',note:'Acute epiglottitis：續用抗生素，明天抽血、照 fiber。'}
 ];
 export const bedId=(room,bed)=>'bed-'+room+'-'+bed;
 export function bedLabel(p){return p.room+(wardRooms.find(r=>r.id===p.room)?.bedCount===1?'':'ABC'[p.bed-1]);}
