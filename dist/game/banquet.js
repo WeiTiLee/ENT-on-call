@@ -13,7 +13,7 @@ export const BANQUET_BEATS=[
  {id:'opening',title:'今天應該還好吧？',minutes:4,clock:440,phase:'morning',dest:'f7',spot:'rest-chair',cue:'1/27，先確認今日行程，再到討論室參加晨會。',joke:'主治：今天值完，再告訴我這篇有沒有道理。'},
  {id:'rounds',title:'名單上的三床',minutes:3,clock:465,phase:'morning',dest:'f7',spot:'computer',cue:'去護理站印 patient list，開始查房。',joke:'電話掛掉，工作也不會消失。',complete:['rounds']},
  {id:'nasal',title:'查完房，再清鼻子',minutes:1,clock:515,phase:'morning-work',dest:'f7',spot:'exam',cue:'帶SMP病人到7F檢查室，清完再到2G。',joke:'病人跟在後面，先別搭電梯。',complete:['nasal-cleaning']},
- {id:'ng',title:'單子放桌上了喔',minutes:2,clock:535,phase:'outpatientNG',dest:'g2',spot:'desk',cue:'叫對病人、確認NG型號，完成更換。',joke:'轉過頭，小禾已經回隔壁診間了。',complete:['outpatientNG']},
+ {id:'ng',title:'單子放桌上了喔',minutes:2,clock:535,phase:'outpatientNG',dest:'g2',spot:'desk',cue:'看桌上掛號單，叫病人進來。',joke:'轉過頭，小禾已經回隔壁診間了。',complete:['outpatientNG']},
  {id:'hearing',title:'先改密碼，再算殘冊',minutes:2,clock:570,phase:'outpatientPaperwork',dest:'g2',spot:'desk',cue:'登入時強制改密碼，通過後算一份聽障殘冊。',joke:'病人還沒算完，我先被系統算了。',complete:['outpatientPaperwork']},
  {id:'contact',title:'幫我打給影像科蔡醫師',minutes:1,clock:660,phase:'contact',dest:'g2',spot:'desk',cue:'查電話單，撥53361，轉達蔡主治的看片請託。',joke:'是影像科蔡醫師，先看清楚科別。',complete:['contact']},
  {id:'birthday',title:'蛤，誰生日？',minutes:2,clock:720,phase:'popcorn',dest:'g2',spot:'audiology',cue:'接慶生電話，選擇回應；到聽力室吃蛋糕，或送上祝福。',joke:'你先過來，蛋糕要切了。',complete:['popcorn']},

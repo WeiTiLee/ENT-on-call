@@ -25,4 +25,4 @@ export function tubeAction(task,action,value){
   if(action==='return-slip'&&task.stage==='desk-return'){task.recorded=true;task.stage='done';return'done';}
   return'blocked';
 }
-export function tubeStageText(task){if(!task)return'到工作桌拿掛號單';return({desk:'看掛號單，按名字叫病人',identity:'請病人說姓名，核對掛號單',equipment:'核對這位病人的管子型號',exchange:'完成這位病人的更換',checks:task.caseId==='outpatientNG'?'聽診、位置確認與通暢檢查':'確認氣流與呼吸現況',record:'更換與確認完成，回電腦記錄','desk-return':'在電腦完成紀錄，掛號單放回桌上',done:'這位病人的工作完成了'})[task.stage];}
+export function tubeStageText(task){if(!task)return'到工作桌拿掛號單';return({desk:'按掛號單叫病人',identity:'核對姓名',equipment:'選擇管型',exchange:'更換管子',checks:task.caseId==='outpatientNG'?'更換後確認':'確認氣流與呼吸現況',record:'回電腦記錄','desk-return':'完成紀錄',done:'換管完成'})[task.stage];}
